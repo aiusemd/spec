@@ -1,0 +1,15 @@
+{
+  "name": "md-to-github-pages",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "bash website-build.sh",
+    "test": "bash website-test.sh"
+  },
+  "dependencies": {
+    "github-markdown-css": "^5.2.0",
+    "highlight.js": "^11.9.0",
+    "marked": "^12.0.0",
+    "marked-highlight": "^2.1.0"
+  }
+}

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>README</title>
+
+  <link rel="stylesheet" href="github-markdown.css">
+  <link rel="stylesheet" href="github-code.css">
+
+  <style>
+    body {
+      box-sizing: border-box;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 45px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding: 16px;
+      }
+    }
+
+    pre {
+      overflow-x: auto;
+      padding: 12px;
+    }
+
+    table {
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .anchor {
+      float: left;
+      padding-right: 8px;
+      margin-left: -20px;
+      opacity: 0;
+      text-decoration: none;
+    }
+
+    h1:hover .anchor,
+    h2:hover .anchor,
+    h3:hover .anchor,
+    h4:hover .anchor,
+    h5:hover .anchor,
+    h6:hover .anchor {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <article class="markdown-body">
+    
+<h1 id="aiusemd">
+  <a class="anchor" href="#aiusemd" aria-hidden="true">#</a>
+  AIUSE.md
+</h1><p>A simple standard for disclosing how AI is used in a project.</p>
+<blockquote>
+<p>&quot;AI is encouraged. Just be transparent about how it&#39;s used.&quot; --Confucius</p>
+</blockquote>
+<br>
+
+
+<h2 id="what-is-aiusemd">
+  <a class="anchor" href="#what-is-aiusemd" aria-hidden="true">#</a>
+  What is AIUSE.md?
+</h2><p>AIUSE.md is a lightweight, markdown-based convention for transparency in AI usage.</p>
+<p>It defines:</p>
+<ul>
+<li>How to declare AI usage policy and contribution guidelines</li>
+<li>Where to store supporting logs for disclosure of AI usage</li>
+<li>How to keep humans accountable and fight low quality AI slop</li>
+</ul>
+<br>
+
+
+<h2 id="quick-start">
+  <a class="anchor" href="#quick-start" aria-hidden="true">#</a>
+  Quick Start
+</h2><ol>
+<li>Add <code>AIUSE.md</code> to your project root to define your AI policy <a href="#templates">[templates]</a></li>
+<li>Add <code>/aiuse/</code> folders to store AI interaction logs <a href="#logs">[format]</a></li>
+<li>Optionally override <code>AIUSE.md</code> in subfolders if different rules apply</li>
+</ol>
+<br>
+
+
+<h2 id="main-idea">
+  <a class="anchor" href="#main-idea" aria-hidden="true">#</a>
+  Main Idea
+</h2><p>It is not possible to reliably classify whether AI usage is &quot;fair&quot; or &quot;slop&quot; in an automated way. These judgments are inherently subjective. Instead of enforcing rules, this standard promotes <em>transparent disclosure</em>.</p>
+<p>Contributors are expected to share the raw AI interactions that influenced their work. This may include chats, prompts, or tool usage logs. Reviewers can then inspect this data and form their own judgment based on their own criteria.</p>
+<p>The format is designed to be human-readable and easy to review in Git.</p>
+<br>
+
+<p><a id="spec"></a></p>
+
+<h1 id="spec">
+  <a class="anchor" href="#spec" aria-hidden="true">#</a>
+  Spec
+</h1><br>
+
+<p><a id="templates"></a></p>
+
+<h2 id="aiusemd">
+  <a class="anchor" href="#aiusemd" aria-hidden="true">#</a>
+  AIUSE.md
+</h2><p>This file defines the project&#39;s AI usage policy and contribution guidelines.</p>
+<p>The primary file should be placed in the project root. If different parts of the project require different rules, <code>AIUSE.md</code> can be overridden in subfolders. There is no strict format for this file. You are encouraged to use the following templates:</p>
+
+<h3 id="template-default-disclose">
+  <a class="anchor" href="#template-default-disclose" aria-hidden="true">#</a>
+  Template: default (disclose)
+</h3>
+<h5 id="aiusemd">
+  <a class="anchor" href="#aiusemd" aria-hidden="true">#</a>
+  AIUSE.md
+</h5><pre><code class="hljs language-markdown">This project allows and encourages the use of AI tools. Contributors are expected to disclose
+how AI was used according to the spec: https://aiuse.md
+
+If AI tools were used (chats, prompts, agents, etc.), add logs of the interaction under
+<span class="hljs-code">`/aiuse/`</span> subfolders in the relevant part of the project.
+
+Automatic log exporters for popular AI tools: https://aiuse.md#exporters
+</code></pre>
+<h3 id="template-ai-prohibited">
+  <a class="anchor" href="#template-ai-prohibited" aria-hidden="true">#</a>
+  Template: AI prohibited
+</h3>
+<h5 id="aiusemd">
+  <a class="anchor" href="#aiusemd" aria-hidden="true">#</a>
+  AIUSE.md
+</h5><pre><code class="hljs language-markdown">This project prohibits any use of AI tools for creating or editing content. All contributions
+must be created entirely by a human.
+
+This includes, but is not limited to:
+<span class="hljs-bullet">-</span> Chat-based AI systems (e.g. ChatGPT, Claude, Gemini)
+<span class="hljs-bullet">-</span> Code generation tools (e.g. GitHub Copilot, Cursor)
+<span class="hljs-bullet">-</span> AI writing assistants or paraphrasing tools
+<span class="hljs-bullet">-</span> Image, audio, or video generation tools
+<span class="hljs-bullet">-</span> Autonomous agents or workflows that produce or modify content
+</code></pre><br>
+
+<p><a id="logs"></a></p>
+
+<h2 id="logs">
+  <a class="anchor" href="#logs" aria-hidden="true">#</a>
+  Logs
+</h2><p>Human-readable records of interactions with AI tools used to create or modify content.</p>
+<p>Logs should be stored under <code>/aiuse/</code> subfolders in the relevant part of the project, typically alongside the content they were used to create or modify.</p>
+
+<h3 id="log-file-structure">
+  <a class="anchor" href="#log-file-structure" aria-hidden="true">#</a>
+  Log File Structure
+</h3><p>Example:</p>
+<pre><code class="hljs">aiuse/
+  2026-04/
+    2026-04-28--feature-design--k3f9.md
+    2026-04-28--feature-design--k3f9--image.jpg
+</code></pre><ul>
+<li>Each file represents a single AI interaction session</li>
+<li>Filenames follow: <code>YYYY-MM-DD--topic--rand.md</code><ul>
+<li><em>topic</em>: allowed chars <code>[a-z0-9-]</code>, no consecutive dashes <code>--</code>, max 40 chars</li>
+<li><em>rand</em>: short random string to avoid collisions, allowed chars <code>[a-z0-9]</code>, usually 4 chars</li>
+</ul>
+</li>
+<li>Attachments follow: <code>YYYY-MM-DD--topic--rand--filename.ext</code><ul>
+<li>Attachments are optional (images, videos, PDFs, etc.)</li>
+<li>Referenced in the log using <code>&lt;attachment:filename.ext&gt;</code> tags</li>
+<li><em>filename.ext</em>: allowed chars <code>[a-z0-9-]</code>, no consecutive dashes <code>--</code>, max 40 chars</li>
+</ul>
+</li>
+</ul>
+
+<h3 id="log-file-format">
+  <a class="anchor" href="#log-file-format" aria-hidden="true">#</a>
+  Log File Format
+</h3><p>Example:</p>
+<pre><code class="hljs language-markdown"><span class="hljs-section">### User</span>
+Hello, I want to design the checkout feature.
+
+<span class="hljs-section">### Assistant</span>
+You can approach this by ...
+
+<span class="hljs-section">### User</span>
+My Stripe API key is <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">redacted</span>&gt;</span></span>, will it be protected against abuse?
+
+<span class="hljs-section">### Assistant</span>
+Yes, since the API key is placed on the server side, users won&#x27;t have access to it.
+</code></pre><ul>
+<li>Supported roles:<ul>
+<li><em>User</em>: prompts entered by the user</li>
+<li><em>Assistant</em>: replies generated by the AI assistant</li>
+<li><em>System</em>: initial instructions or hidden setup (rare)</li>
+<li><em>Tool</em>: when the assistant runs an external tool (e.g. CLI commands, APIs)</li>
+</ul>
+</li>
+<li>Replies should remain concise for readability<ul>
+<li>Replies appear in chronological order and are not nested</li>
+<li>Replies over 4000 chars should be shortened with <code>&lt;truncated&gt;</code> or replaced with <code>&lt;attachment&gt;</code></li>
+<li>Replies unrelated to the disclosed interaction topic may be omitted</li>
+</ul>
+</li>
+<li>Special tags:<ul>
+<li><code>&lt;redacted&gt;</code>: removes sensitive information (e.g. secrets, PII)</li>
+<li><code>&lt;truncated&gt;</code>: indicates content that was shortened to respect length limits</li>
+<li><code>&lt;attachment:filename.ext&gt;</code>: references an external file (e.g. images, videos, PDFs)</li>
+<li><code>&lt;changes&gt;</code>: summarizes multi-file modifications by agents</li>
+</ul>
+</li>
+</ul>
+
+<h4 id="reply-format">
+  <a class="anchor" href="#reply-format" aria-hidden="true">#</a>
+  Reply Format
+</h4><ul>
+<li><p>Replies should be plain text when possible</p>
+</li>
+<li><p>If a reply contains structured markdown (e.g. headings, lists, tables), it should be wrapped in a <code>```markdown</code> block:</p>
+<pre><code class="hljs language-markdown"><span class="hljs-section">### User</span>
+Create bullet points for my presentation
+
+<span class="hljs-section">### Assistant</span>
+<span class="hljs-code">```markdown
+# Presentation
+## Slide 1
+* Bullet a
+* Bullet b
+* Bullet c
+```</span>
+</code></pre></li>
+<li><p>Code should always be wrapped in <code>```code</code> blocks with the appropriate language:</p>
+<pre><code class="hljs language-markdown"><span class="hljs-section">### User</span>
+How do I reverse an ascii string in javascript?
+
+<span class="hljs-section">### Assistant</span>
+<span class="hljs-code">```js
+function reverse(s) {
+  return s.split(&quot;&quot;).reverse().join(&quot;&quot;);
+}
+```</span>
+</code></pre></li>
+</ul>
+
+<h4 id="special-tags">
+  <a class="anchor" href="#special-tags" aria-hidden="true">#</a>
+  Special Tags
+</h4><ul>
+<li><p><code>&lt;redacted&gt;</code>: removes sensitive information (e.g. secrets, PII)</p>
+<pre><code class="hljs language-markdown"><span class="hljs-section">### User</span>
+My Stripe API key is <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">redacted</span>&gt;</span></span>, will it be protected against abuse?
+</code></pre></li>
+<li><p><code>&lt;truncated&gt;</code>: indicates content that was shortened to respect length limits</p>
+<pre><code class="hljs language-markdown"><span class="hljs-section">### User</span>
+What is the full text of Harry Potter?
+
+<span class="hljs-section">### Assistant</span>
+Mr. and Mrs. Dursley, of number four, Privet Drive, were proud to say that they were
+perfectly normal, thank you very much. They were the last people you&#x27;d expect to be
+involved in anything strange or mysterious, because they just didn&#x27;t hold with such
+nonsense.<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">truncated</span>&gt;</span></span>
+</code></pre></li>
+<li><p><code>&lt;attachment:filename.ext&gt;</code>: references an external file (e.g. images, videos, PDFs)</p>
+<pre><code class="hljs language-markdown"><span class="hljs-section">### User</span>
+Remove the background from this image
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">attachment:input.jpg</span>&gt;</span></span>
+
+<span class="hljs-section">### Assistant</span>
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">attachment:output.png</span>&gt;</span></span>
+</code></pre><p>If the session file was named <code>2026-04-28--logo-design--a2xz.md</code>, the adjacent attachment files should be named:</p>
+<ul>
+<li><code>2026-04-28--logo-design--a2xz--input.jpg</code></li>
+<li><code>2026-04-28--logo-design--a2xz--output.png</code></li>
+</ul>
+<p>Including the adjacent attachment files is optional, if the files are not included, omit the filename:</p>
+<pre><code class="hljs language-markdown"><span class="hljs-section">### User</span>
+Remove the background from this image
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">attachment</span>&gt;</span></span>
+
+<span class="hljs-section">### Assistant</span>
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">attachment</span>&gt;</span></span>
+</code></pre></li>
+<li><p><code>&lt;changes&gt;</code>: summarizes multi-file modifications by agents</p>
+<pre><code class="hljs language-markdown"><span class="hljs-section">### User</span>
+Implement the new authentication flow
+
+<span class="hljs-section">### Assistant</span>
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">changes</span>&gt;</span></span>
+<span class="hljs-bullet">-</span> modified: src/auth.ts
+<span class="hljs-bullet">-</span> modified: src/api/login.ts
+<span class="hljs-bullet">-</span> created: src/utils/token.ts
+<span class="hljs-bullet">-</span> deleted: src/old/auth<span class="hljs-emphasis">_old.ts
+<span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">changes</span>&gt;</span></span></span>
+</code></pre><p>If the number of changes exceeds 20 files, provide a summary instead of listing individual files:</p>
+<pre><code class="hljs language-markdown"><span class="hljs-section">### User</span>
+Implement the new authentication flow
+
+<span class="hljs-section">### Assistant</span>
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">changes</span>&gt;</span></span>
+<span class="hljs-bullet">-</span> modified: 34 files
+<span class="hljs-bullet">-</span> created: 2 files
+<span class="hljs-bullet">-</span> deleted: 7 files
+<span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">changes</span>&gt;</span></span>
+</code></pre></li>
+</ul>
+
+<h4 id="tools">
+  <a class="anchor" href="#tools" aria-hidden="true">#</a>
+  Tools
+</h4><ul>
+<li><p>The <code>Tool</code> role is used when the assistant runs an external tool (e.g. CLI commands, APIs)</p>
+</li>
+<li><p>The input command should be wrapped in a <code>```code</code> block:</p>
+<pre><code class="hljs language-markdown"><span class="hljs-section">### User</span>
+Are the tests passing?
+
+<span class="hljs-section">### Assistant</span>
+Running the test suite
+
+<span class="hljs-section">### Tool</span>
+<span class="hljs-code">```bash
+npm run test
+```</span>
+</code></pre></li>
+<li><p>Command output is optional and should be wrapped in a consecutive <code>```text</code> block:</p>
+<pre><code class="hljs language-markdown"><span class="hljs-section">### User</span>
+Are the tests passing?
+
+<span class="hljs-section">### Assistant</span>
+Running the test suite
+
+<span class="hljs-section">### Tool</span>
+<span class="hljs-code">```bash
+npm run test
+```</span>
+<span class="hljs-code">```text
+&gt; project@1.0.0 test
+&gt; jest
+
+PASS src/utils.test.ts
+FAIL src/api.test.ts
+
+* GET /api/user › should return 200
+  Expected: 200
+  Received: 500
+
+Tests:       1 failed, 5 passed
+```</span>
+</code></pre></li>
+<li><p>Input or output over 4000 chars should be shortened with <code>&lt;truncated&gt;</code> or replaced with <code>&lt;attachment&gt;</code></p>
+</li>
+</ul>
+<p><a id="exporters"></a></p>
+
+<h3 id="automatic-log-exporters">
+  <a class="anchor" href="#automatic-log-exporters" aria-hidden="true">#</a>
+  Automatic Log Exporters
+</h3><p>Logs can be created manually, but using an automatic exporter is recommended.</p>
+<p>Exporters are available for popular AI tools:</p>
+<table>
+<thead>
+<tr>
+<th>AI Tool</th>
+<th>Exporter</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://chatgpt.com/">OpenAI ChatGPT</a></td>
+<td><a href="https://github.com/aiusemd/exporter-browser">https://github.com/aiusemd/exporter-browser</a></td>
+</tr>
+<tr>
+<td><a href="https://claude.ai/">Anthropic Claude</a></td>
+<td><a href="https://github.com/aiusemd/exporter-browser">https://github.com/aiusemd/exporter-browser</a></td>
+</tr>
+<tr>
+<td><a href="https://cursor.com/">Cursor</a></td>
+<td><a href="https://github.com/aiusemd/exporter-vscode">https://github.com/aiusemd/exporter-vscode</a></td>
+</tr>
+<tr>
+<td><a href="https://chatgpt.com/codex/">OpenAI Codex</a></td>
+<td><a href="https://github.com/aiusemd/exporter-cli">https://github.com/aiusemd/exporter-cli</a></td>
+</tr>
+</tbody></table>
+<br>
+
+
+<h2 id="contribute">
+  <a class="anchor" href="#contribute" aria-hidden="true">#</a>
+  Contribute
+</h2><p>If you&#39;d like to contribute to this spec please open a PR in <a href="https://github.com/aiusemd/spec">https://github.com/aiusemd/spec</a></p>
+
+  </article>
+</body>
+</html>

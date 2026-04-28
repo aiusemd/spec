@@ -36,11 +36,13 @@ The format is designed to be human-readable and easy to review in Git.
 
 <br>
 
-# <a id="spec"></a> Spec
+<a id="spec"></a>
+# Spec
 
 <br>
 
-## <a id="templates"></a> AIUSE.md
+<a id="templates"></a>
+## AIUSE.md
 
 This file defines the project's AI usage policy and contribution guidelines.
 
@@ -74,7 +76,8 @@ This includes, but is not limited to:
 
 <br>
 
-## <a id="logs"></a> Logs
+<a id="logs"></a>
+## Logs
 
 Human-readable records of interactions with AI tools used to create or modify content.
 
@@ -287,7 +290,8 @@ Yes, since the API key is placed on the server side, users won't have access to 
 
 * Input or output over 4000 chars should be shortened with `<truncated>` or replaced with `<attachment>`
 
-### <a id="exporters"></a> Automatic Log Exporters
+<a id="exporters"></a>
+### Automatic Log Exporters
 
 Logs can be created manually, but using an automatic exporter is recommended.
 

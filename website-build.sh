@@ -1,0 +1,140 @@
+#!/usr/bin/env bash
+set -e
+
+INPUT="README.md"
+OUTPUT="index.html"
+
+MD_CSS_SOURCE="node_modules/github-markdown-css/github-markdown.css"
+MD_CSS_OUTPUT="github-markdown.css"
+
+HL_CSS_SOURCE="node_modules/highlight.js/styles/github.css"
+HL_CSS_OUTPUT="github-code.css"
+
+if [ ! -f "$INPUT" ]; then
+  echo "❌ README.md not found"
+  exit 1
+fi
+
+if [ ! -f "$MD_CSS_SOURCE" ] || [ ! -f "$HL_CSS_SOURCE" ]; then
+  echo "❌ Dependencies missing. Run npm install first."
+  exit 1
+fi
+
+# Copy CSS locally (GitHub Pages compatible)
+cp "$MD_CSS_SOURCE" "$MD_CSS_OUTPUT"
+cp "$HL_CSS_SOURCE" "$HL_CSS_OUTPUT"
+
+node <<'NODE'
+const fs = require('fs');
+const { Marked, Renderer } = require('marked');
+const { markedHighlight } = require('marked-highlight');
+const hljs = require('highlight.js');
+
+// GitHub-like slug
+function slugify(text) {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-');
+}
+
+// Custom heading renderer (anchors)
+const renderer = new Renderer();
+renderer.heading = (text, level) => {
+  const id = slugify(String(text));
+  return `
+<h${level} id="${id}">
+  <a class="anchor" href="#${id}" aria-hidden="true">#</a>
+  ${text}
+</h${level}>`;
+};
+
+// Marked with syntax highlighting
+const marked = new Marked(
+  markedHighlight({
+    emptyLangClass: 'hljs',
+    langPrefix: 'hljs language-',
+    highlight(code, lang) {
+      const aliases = { js: 'javascript', md: 'markdown' };
+      const normalized = aliases[lang] || lang;
+      const language = hljs.getLanguage(normalized) ? normalized : 'plaintext';
+      return hljs.highlight(code, { language }).value;
+    }
+  })
+);
+
+marked.use({ renderer });
+
+// Read + convert markdown
+const md = fs.readFileSync('README.md', 'utf8');
+const htmlContent = marked.parse(md);
+
+// HTML template
+const template = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>README</title>
+
+  <link rel="stylesheet" href="github-markdown.css">
+  <link rel="stylesheet" href="github-code.css">
+
+  <style>
+    body {
+      box-sizing: border-box;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 45px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding: 16px;
+      }
+    }
+
+    pre {
+      overflow-x: auto;
+      padding: 12px;
+    }
+
+    table {
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .anchor {
+      float: left;
+      padding-right: 8px;
+      margin-left: -20px;
+      opacity: 0;
+      text-decoration: none;
+    }
+
+    h1:hover .anchor,
+    h2:hover .anchor,
+    h3:hover .anchor,
+    h4:hover .anchor,
+    h5:hover .anchor,
+    h6:hover .anchor {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <article class="markdown-body">
+    ${htmlContent}
+  </article>
+</body>
+</html>
+`;
+
+fs.writeFileSync('index.html', template);
+NODE
+
+echo "✅ Built index.html with GitHub-style rendering + syntax highlighting"
