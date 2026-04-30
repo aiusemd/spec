@@ -3,6 +3,10 @@ set -e
 
 INPUT="README.md"
 OUTPUT="index.html"
+TITLE="AIUSE.md Spec"
+DESCRIPTION="A simple standard for disclosing how AI is used in a project."
+AUTHOR="Tal Kol"
+REPO="https://github.com/aiusemd/spec"
 
 MD_CSS_SOURCE="node_modules/github-markdown-css/github-markdown.css"
 MD_CSS_OUTPUT="github-markdown.css"
@@ -24,13 +28,17 @@ fi
 cp "$MD_CSS_SOURCE" "$MD_CSS_OUTPUT"
 cp "$HL_CSS_SOURCE" "$HL_CSS_OUTPUT"
 
-INPUT="$INPUT" OUTPUT="$OUTPUT" node <<'NODE'
+INPUT="$INPUT" OUTPUT="$OUTPUT" TITLE="$TITLE" DESCRIPTION="$DESCRIPTION" AUTHOR="$AUTHOR" REPO="$REPO" node <<'NODE'
 const fs = require('fs');
 const { Marked, Renderer } = require('marked');
 const { markedHighlight } = require('marked-highlight');
 const hljs = require('highlight.js');
 const input = process.env.INPUT;
 const output = process.env.OUTPUT;
+const title = process.env.TITLE;
+const description = process.env.DESCRIPTION;
+const author = process.env.AUTHOR;
+const repo = process.env.REPO;
 
 // GitHub-like slug
 function slugify(text) {
@@ -79,7 +87,9 @@ const template = `<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AIUSE.md</title>
+  <meta name="description" content="${description}">
+  <meta name="author" content="${author}">
+  <title>${title}</title>
 
   <link rel="stylesheet" href="github-markdown.css">
   <link rel="stylesheet" href="github-code.css">
@@ -115,6 +125,12 @@ const template = `<!DOCTYPE html>
       width: 32px;
       height: 32px;
       display: block;
+    }
+
+    .github-header-logo-link {
+      display: block;
+      line-height: 0;
+      text-decoration: none;
     }
 
     .github-header-title {
@@ -177,8 +193,10 @@ const template = `<!DOCTYPE html>
 </head>
 <body>
   <header class="github-header">
-    <img class="github-header-logo" src="github-mark.svg" alt="GitHub">
-    <div class="github-header-title">AIUSE.md</div>
+    <a class="github-header-logo-link" href="${repo}" aria-label="Repository">
+      <img class="github-header-logo" src="github-mark.svg" alt="GitHub">
+    </a>
+    <div class="github-header-title">${title}</div>
   </header>
 
   <main class="page">

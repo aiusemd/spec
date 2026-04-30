@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AIUSE.md</title>
+  <meta name="description" content="A simple standard for disclosing how AI is used in a project.">
+  <meta name="author" content="Tal Kol">
+  <title>AIUSE.md Spec</title>
 
   <link rel="stylesheet" href="github-markdown.css">
   <link rel="stylesheet" href="github-code.css">
@@ -39,6 +41,12 @@
       width: 32px;
       height: 32px;
       display: block;
+    }
+
+    .github-header-logo-link {
+      display: block;
+      line-height: 0;
+      text-decoration: none;
     }
 
     .github-header-title {
@@ -101,8 +109,10 @@
 </head>
 <body>
   <header class="github-header">
-    <img class="github-header-logo" src="github-mark.svg" alt="GitHub">
-    <div class="github-header-title">AIUSE.md</div>
+    <a class="github-header-logo-link" href="https://github.com/aiusemd/spec" aria-label="Repository">
+      <img class="github-header-logo" src="github-mark.svg" alt="GitHub">
+    </a>
+    <div class="github-header-title">AIUSE.md Spec</div>
   </header>
 
   <main class="page">
