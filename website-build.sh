@@ -77,7 +77,7 @@ const template = `<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>README</title>
+  <title>AIUSE.md</title>
 
   <link rel="stylesheet" href="github-markdown.css">
   <link rel="stylesheet" href="github-code.css">
