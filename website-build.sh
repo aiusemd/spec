@@ -11,7 +11,7 @@ HL_CSS_SOURCE="node_modules/highlight.js/styles/github.css"
 HL_CSS_OUTPUT="github-code.css"
 
 if [ ! -f "$INPUT" ]; then
-  echo "❌ README.md not found"
+  echo "❌ $INPUT not found"
   exit 1
 fi
 
@@ -24,11 +24,13 @@ fi
 cp "$MD_CSS_SOURCE" "$MD_CSS_OUTPUT"
 cp "$HL_CSS_SOURCE" "$HL_CSS_OUTPUT"
 
-node <<'NODE'
+INPUT="$INPUT" OUTPUT="$OUTPUT" node <<'NODE'
 const fs = require('fs');
 const { Marked, Renderer } = require('marked');
 const { markedHighlight } = require('marked-highlight');
 const hljs = require('highlight.js');
+const input = process.env.INPUT;
+const output = process.env.OUTPUT;
 
 // GitHub-like slug
 function slugify(text) {
@@ -68,7 +70,7 @@ const marked = new Marked(
 marked.use({ renderer });
 
 // Read + convert markdown
-const md = fs.readFileSync('README.md', 'utf8');
+const md = fs.readFileSync(input, 'utf8');
 const htmlContent = marked.parse(md);
 
 // HTML template
@@ -134,7 +136,7 @@ const template = `<!DOCTYPE html>
 </html>
 `;
 
-fs.writeFileSync('index.html', template);
+fs.writeFileSync(output, template);
 NODE
 
-echo "✅ Built index.html with GitHub-style rendering + syntax highlighting"
+echo "✅ Built $OUTPUT with GitHub-style rendering + syntax highlighting"
