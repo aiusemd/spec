@@ -135,7 +135,7 @@
 <p>It defines:</p>
 <ul>
 <li>How to declare AI usage policy and contribution guidelines</li>
-<li>Where to store supporting logs for disclosure of AI usage</li>
+<li>Where to store supporting logs (chat transcripts) for disclosure of AI usage</li>
 <li>How to keep humans accountable and fight low quality AI slop</li>
 </ul>
 <br>
@@ -156,7 +156,7 @@
   <a class="anchor" href="#main-idea" aria-hidden="true">#</a>
   Main Idea
 </h2><p>It is not possible to reliably classify whether AI usage is &quot;fair&quot; or &quot;slop&quot; in an automated way. These judgments are inherently subjective. Instead of enforcing rules, this standard promotes <em>transparent disclosure</em>.</p>
-<p>Contributors are expected to share the raw AI interactions that influenced their work. This may include chats, prompts, or tool usage logs. Reviewers can then inspect this data and form their own judgment based on their own criteria.</p>
+<p>Contributors are expected to share the raw AI interactions that influenced their work. This may include chats, prompts, or tool usage logs. Reviewers can then inspect this data and form their own judgment if the AI usage is &quot;fair&quot; based on their own criteria.</p>
 <p>The format is designed to be human-readable and easy to review in Git.</p>
 <br>
 
@@ -417,6 +417,8 @@ Tests:       1 failed, 5 passed
 <li><p>Input or output over 4000 chars should be shortened with <code>&lt;truncated&gt;</code> or replaced with <code>&lt;attachment&gt;</code></p>
 </li>
 </ul>
+<br>
+
 <p><a id="exporters"></a></p>
 
 <h3 id="automatic-log-exporters">

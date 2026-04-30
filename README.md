@@ -13,7 +13,7 @@ AIUSE.md is a lightweight, markdown-based convention for transparency in AI usag
 It defines:
 
 * How to declare AI usage policy and contribution guidelines
-* Where to store supporting logs for disclosure of AI usage
+* Where to store supporting logs (chat transcripts) for disclosure of AI usage
 * How to keep humans accountable and fight low quality AI slop
 
 <br>
@@ -30,7 +30,7 @@ It defines:
 
 It is not possible to reliably classify whether AI usage is "fair" or "slop" in an automated way. These judgments are inherently subjective. Instead of enforcing rules, this standard promotes *transparent disclosure*.
 
-Contributors are expected to share the raw AI interactions that influenced their work. This may include chats, prompts, or tool usage logs. Reviewers can then inspect this data and form their own judgment based on their own criteria.
+Contributors are expected to share the raw AI interactions that influenced their work. This may include chats, prompts, or tool usage logs. Reviewers can then inspect this data and form their own judgment if the AI usage is "fair" based on their own criteria.
 
 The format is designed to be human-readable and easy to review in Git.
 
@@ -289,6 +289,8 @@ Yes, since the API key is placed on the server side, users won't have access to 
   ````
 
 * Input or output over 4000 chars should be shortened with `<truncated>` or replaced with `<attachment>`
+
+<br>
 
 <a id="exporters"></a>
 ### Automatic Log Exporters
