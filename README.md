@@ -311,3 +311,5 @@ Exporters are available for popular AI tools:
 ## Contribute
 
 If you'd like to contribute to this spec please open a PR in [https://github.com/aiusemd/spec](https://github.com/aiusemd/spec)
+
+AIUSE.md was created by [Tal Kol](https://github.com/talkol)
