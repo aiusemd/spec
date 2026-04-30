@@ -3,10 +3,12 @@ set -e
 
 INPUT="README.md"
 OUTPUT="index.html"
-TITLE="AIUSE.md Spec"
+TITLE="AIUSE.md - AI Usage Disclosure Spec"
+SHORT_TITLE="AIUSE.md"
 DESCRIPTION="A simple standard for disclosing how AI is used in a project."
 AUTHOR="Tal Kol"
 REPO="https://github.com/aiusemd/spec"
+WEBSITE="https://aiuse.md"
 
 MD_CSS_SOURCE="node_modules/github-markdown-css/github-markdown.css"
 MD_CSS_OUTPUT="github-markdown.css"
@@ -28,7 +30,7 @@ fi
 cp "$MD_CSS_SOURCE" "$MD_CSS_OUTPUT"
 cp "$HL_CSS_SOURCE" "$HL_CSS_OUTPUT"
 
-INPUT="$INPUT" OUTPUT="$OUTPUT" TITLE="$TITLE" DESCRIPTION="$DESCRIPTION" AUTHOR="$AUTHOR" REPO="$REPO" node <<'NODE'
+INPUT="$INPUT" OUTPUT="$OUTPUT" TITLE="$TITLE" SHORT_TITLE="$SHORT_TITLE" DESCRIPTION="$DESCRIPTION" AUTHOR="$AUTHOR" REPO="$REPO" WEBSITE="$WEBSITE" node <<'NODE'
 const fs = require('fs');
 const { Marked, Renderer } = require('marked');
 const { markedHighlight } = require('marked-highlight');
@@ -36,9 +38,11 @@ const hljs = require('highlight.js');
 const input = process.env.INPUT;
 const output = process.env.OUTPUT;
 const title = process.env.TITLE;
+const shortTitle = process.env.SHORT_TITLE;
 const description = process.env.DESCRIPTION;
 const author = process.env.AUTHOR;
 const repo = process.env.REPO;
+const website = process.env.WEBSITE;
 
 // GitHub-like slug
 function slugify(text) {
@@ -89,13 +93,17 @@ const template = `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${description}">
   <meta name="author" content="${author}">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="${website}">
   <title>${title}</title>
 
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="${title}" />
+  <meta name="apple-mobile-web-app-title" content="${shortTitle}" />
   <link rel="manifest" href="/site.webmanifest" />
 
   <link rel="stylesheet" href="github-markdown.css">
