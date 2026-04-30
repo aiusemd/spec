@@ -85,8 +85,46 @@ const template = `<!DOCTYPE html>
   <link rel="stylesheet" href="github-code.css">
 
   <style>
-    body {
+    :root {
+      --github-header-bg: #f6f8fa; /* #0d1117 */
+      --github-border: #d0d7de;
+      --github-text: #24292f;
+    }
+
+    * {
       box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--github-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    .github-header {
+      height: 64px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--github-header-bg);
+      border-bottom: 1px solid var(--github-border);
+    }
+
+    .github-header-logo {
+      width: 32px;
+      height: 32px;
+      display: block;
+    }
+
+    .github-header-title {
+      font-size: 20px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--github-text);
+    }
+
+    .page {
       max-width: 980px;
       margin: 0 auto;
       padding: 45px;
@@ -94,7 +132,16 @@ const template = `<!DOCTYPE html>
     }
 
     @media (max-width: 767px) {
-      body {
+      .github-header {
+        height: 56px;
+        padding: 12px 16px;
+      }
+
+      .github-header-title {
+        font-size: 18px;
+      }
+
+      .page {
         padding: 16px;
       }
     }
@@ -129,9 +176,16 @@ const template = `<!DOCTYPE html>
   </style>
 </head>
 <body>
-  <article class="markdown-body">
-    ${htmlContent}
-  </article>
+  <header class="github-header">
+    <img class="github-header-logo" src="github-mark.svg" alt="GitHub">
+    <div class="github-header-title">AIUSE.md</div>
+  </header>
+
+  <main class="page">
+    <article class="markdown-body">
+      ${htmlContent}
+    </article>
+  </main>
 </body>
 </html>
 `;
